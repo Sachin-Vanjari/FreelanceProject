@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply transition-colors duration-300;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-dark-bg text-slate-100;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1a1f35 100%);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 75, 255, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 75, 255, 0.7);
+}
+
+/* Utility Classes */
+@layer components {
+  .card-gradient {
+    @apply bg-gradient-to-br from-dark-card to-slate-800 border border-dark-border;
+  }
+
+  .card-glow {
+    @apply bg-gradient-to-br from-dark-card to-slate-800 border border-primary-500/20 shadow-glow;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-gradient-primary text-white font-medium rounded-lg hover:shadow-glow transition-all duration-300 hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-dark-card border border-dark-border text-slate-100 font-medium rounded-lg hover:border-primary-500/50 transition-all duration-300;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:text-primary-300 hover:bg-primary-500/10 transition-all duration-300 cursor-pointer;
+  }
+
+  .nav-item.active {
+    @apply text-primary-300 bg-primary-500/20 border-l-4 border-primary-500;
+  }
+
+  .metric-card {
+    @apply card-gradient p-6 rounded-2xl overflow-hidden transition-all duration-300;
+  }
+
+  .metric-card:hover {
+    @apply shadow-glow;
+    transform: translateY(-8px);
+  }
+}
+
